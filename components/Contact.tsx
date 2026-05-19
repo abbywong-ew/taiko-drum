@@ -1,6 +1,13 @@
 ﻿"use client";
 
 import { useState } from "react";
+import { useCart } from "./CartContext";
+
+const productImages: Record<string, string> = {
+  "IBC": "/images/product_IBC.png",
+  "Tight Head": "/images/product_tight head.png",
+  "Open Top": "/images/product_open top.png",
+};
 
 const contactDetails = [
   {
@@ -46,10 +53,12 @@ const contactDetails = [
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const { items, removeItem, clearCart } = useCart();
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setSubmitted(true);
+    clearCart();
     setTimeout(() => {
       setSubmitted(false);
       (e.target as HTMLFormElement).reset();
@@ -108,17 +117,51 @@ export default function Contact() {
                 <Field label="Phone Number" type="tel" placeholder="+60 X XXXX XXXX" />
               </div>
 
+              {/* Enquiry Cart */}
               <div className="mb-4">
                 <label className="block text-[13.5px] font-semibold text-foreground mb-1.5">
-                  Product of Interest
+                  Enquiry Cart
                 </label>
-                <select className="w-full px-3.5 py-2.5 border-[1.5px] border-grey-line rounded bg-white text-sm text-foreground outline-none focus:border-navy-light transition-colors">
-                  <option value="">— Select a product —</option>
-                  <option>Bung-Type Drum (Closed Top)</option>
-                  <option>Open-Top Drum (Removable Lid)</option>
-                  <option>Food-Grade HDPE Drum</option>
-                  <option>General Enquiry</option>
-                </select>
+                {items.length === 0 ? (
+                  <div className="w-full px-3.5 py-3 border-[1.5px] border-dashed border-grey-line rounded bg-white text-sm text-grey-text text-center">
+                    No products added yet — use <span className="font-semibold text-navy">Add to Cart</span> on the product cards above.
+                  </div>
+                ) : (
+                  <div className="border-[1.5px] border-navy-pale rounded bg-white overflow-hidden">
+                    {items.map((item, idx) => (
+                      <div
+                        key={item.id}
+                        className={`flex items-center gap-3 px-3.5 py-2.5 text-sm ${idx !== items.length - 1 ? "border-b border-grey-line" : ""}`}
+                      >
+                        <div className="shrink-0 w-10 h-10 bg-grey-bg border border-grey-line rounded overflow-hidden flex items-center justify-center">
+                          {productImages[item.id] ? (
+                            <img src={productImages[item.id]} alt={item.name} className="w-full h-full object-contain p-0.5" />
+                          ) : (
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5 text-grey-text">
+                              <rect x="3" y="7" width="18" height="14" rx="2" />
+                              <ellipse cx="12" cy="7" rx="9" ry="3" />
+                            </svg>
+                          )}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <span className="font-semibold text-navy truncate block">{item.name}</span>
+                          <span className="text-grey-text text-[12px]">Qty: {item.quantity}</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => removeItem(item.id)}
+                          className="ml-3 shrink-0 w-6 h-6 flex items-center justify-center rounded-full hover:bg-red-50 text-grey-text hover:text-red-500 transition-colors text-[16px] leading-none"
+                          aria-label="Remove item"
+                        >
+                          ×
+                        </button>
+                      </div>
+                    ))}
+                    <div className="px-3.5 py-2 bg-navy-pale/40 text-[12px] text-navy font-semibold">
+                      {items.length} product type{items.length > 1 ? "s" : ""} in enquiry
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="mb-5">

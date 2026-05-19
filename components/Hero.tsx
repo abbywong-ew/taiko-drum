@@ -5,16 +5,6 @@
       className="pt-[68px] min-h-screen flex items-center relative overflow-hidden"
       style={{ background: "linear-gradient(135deg, #0b2d5e 0%, #1a4280 55%, #1e5396 100%)" }}
     >
-      {/* subtle dot pattern */}
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='28' fill='%23FFFFFF' fill-opacity='0.03'/%3E%3C/svg%3E\")",
-        }}
-      />
-      {/* decorative circle */}
-      <div className="absolute right-[-80px] bottom-[-80px] w-[480px] h-[480px] rounded-full bg-white/[0.04]" />
 
       <div className="max-w-[1160px] mx-auto px-6 w-full relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
